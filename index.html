@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>oan | Çok yakında</title>
+<meta name="description" content="oan çok yakında burada.">
+<meta name="theme-color" content="#FFFDF8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 21a10 10 0 0 1 20 0' fill='none' stroke='%23F97010' stroke-width='2.5'/%3E%3Cpath d='M1 21.5h30' stroke='%2338231E' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --zemin: #FFFDF8; --espresso: #38231E; --gunes: #F97010; --ust: #D8F0F2; --alt: #FCF4C7; --x: 30%; --y: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: minmax(210px, 1fr) auto; background: var(--zemin); color: var(--espresso); font-family: "Work Sans", system-ui, sans-serif; }
+  /* Ufuk sabit durur; güneş ziyaretçinin saatine göre yer değiştirir. */
+  .gok { --cap: clamp(120px, 24vmin, 250px); position: relative; overflow: hidden; background: linear-gradient(var(--ust), var(--alt)); border-bottom: 1.5px solid var(--espresso); }
+  .gunes { position: absolute; left: var(--x); bottom: calc(var(--cap) * -.5 + (100% - var(--cap) * .75) * var(--y)); width: var(--cap); height: var(--cap); margin-left: calc(var(--cap) * -.5); border: 2px solid var(--gunes); border-radius: 50%; }
+  main { padding: clamp(28px, 6vh, 64px) clamp(20px, 6vw, 84px) clamp(28px, 5vh, 52px); display: grid; gap: 28px; }
+  .logo { display: block; width: 132px; height: auto; }
+  h1 { font-weight: 300; font-size: clamp(2.5rem, 7.2vw, 5.5rem); line-height: 1.04; letter-spacing: -.035em; }
+  .alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; font-size: 1.0625rem; line-height: 1.5; }
+  a { display: inline-block; padding: 10px 0; color: inherit; font-weight: 500; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid #4682B4; outline-offset: 4px; }
+</style>
+</head>
+<body>
+  <div class="gok" aria-hidden="true"><div class="gunes"></div></div>
+  <main>
+    <img class="logo" src="oan-logo.png" alt="oan" width="640">
+    <h1>O an yaklaşıyor.</h1>
+    <div class="alt">
+      <p>Sitemiz çok yakında açılıyor.</p>
+      <a href="https://www.instagram.com/oanwear/">Instagram'da oanwear</a>
+    </div>
+  </main>
+<script>
+  /* Güneş 06.00'da doğar, 20.00'de batar; gece ufukta yarım bekler. */
+  const GOK = [[5, '#4682B4', '#D8F0F2'], [6, '#D8F0F2', '#FCF4C7'], [10, '#D8F0F2', '#F3FAF6'], [16, '#D8F0F2', '#FCF4C7'], [18, '#FCF4C7', '#F7B27A'], [20, '#4682B4', '#F0C9A8'], [21, '#2C5377', '#4682B4']];
+  function isle() {
+    const t = new Date();
+    const s = t.getHours() + t.getMinutes() / 60;
+    const o = (s - 6) / 14;
+    const gunduz = o >= 0 && o <= 1;
+    const gok = GOK.filter((g) => s >= g[0]).pop() || GOK[GOK.length - 1];
+    const k = document.documentElement.style;
+    k.setProperty('--ust', gok[1]);
+    k.setProperty('--alt', gok[2]);
+    k.setProperty('--x', `${gunduz ? 16 + o * 68 : 50}%`);
+    k.setProperty('--y', gunduz ? Math.sin(o * Math.PI).toFixed(3) : '-.06');
+  }
+  isle();
+  setInterval(isle, 60000);
+</script>
+</body>
+</html>
